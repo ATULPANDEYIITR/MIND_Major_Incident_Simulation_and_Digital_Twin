@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="MIND is a local-first major incident exercise simulator and digital twin.">
+  <title>MIND | Incident Simulation &amp; Digital Twin</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="MIND home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>MIND</strong><small>INCIDENT INTELLIGENCE</small></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="environment"><span class="status-dot"></span> LOCAL EXERCISE ENVIRONMENT</span>
+        <a class="top-link" href="/api/health" target="_blank" rel="noreferrer">System health <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> MAJOR INCIDENT DIGITAL TWIN <span class="eyebrow-tag">v1.0</span></p>
+          <h1 id="page-title">Model the incident.<br><span>Understand the ripple.</span></h1>
+          <p class="hero-description">Explore how disruption moves across connected assets. Adjust response assumptions, run a repeatable exercise, and inspect the impact timeline.</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="visual-core"><span class="core-ring"></span><span class="core-dot"></span></div>
+          <span class="node node-a"></span><span class="node node-b"></span><span class="node node-c"></span>
+          <span class="visual-label label-a">ASSET NETWORK</span><span class="visual-label label-b">SCENARIO MODEL</span>
+        </div>
+      </section>
+
+      <section class="status-strip" aria-label="Application status">
+        <div class="status-item"><span class="status-icon icon-ready" aria-hidden="true">✓</span><span><small>ENGINE STATUS</small><strong id="engine-status">Connecting…</strong></span></div>
+        <div class="status-item"><span class="status-icon icon-scenario" aria-hidden="true">◇</span><span><small>SCENARIO LIBRARY</small><strong id="scenario-count">—</strong></span></div>
+        <div class="status-item"><span class="status-icon icon-history" aria-hidden="true">↻</span><span><small>RUN HISTORY</small><strong id="run-count">No runs this session</strong></span></div>
+        <div class="status-note"><span class="status-dot"></span> Results are illustrative</div>
+      </section>
+
+      <section class="workspace" aria-label="Simulation workspace">
+        <aside class="panel control-panel" aria-labelledby="controls-title">
+          <div class="panel-heading">
+            <div><p class="section-kicker">01 / CONFIGURE</p><h2 id="controls-title">Exercise setup</h2></div>
+            <span class="panel-index">M-01</span>
+          </div>
+          <label class="field-label" for="scenario-select">Incident scenario</label>
+          <div class="select-wrap"><select id="scenario-select" disabled><option>Loading scenarios…</option></select><span aria-hidden="true">⌄</span></div>
+          <p id="scenario-description" class="field-help">Choose a scenario to inspect its connected asset network.</p>
+          <div class="asset-preview-heading"><span>CONNECTED ASSETS</span><span id="asset-count">—</span></div>
+          <ul id="scenario-assets" class="scenario-assets" aria-label="Scenario assets"><li class="muted-row">Loading asset network…</li></ul>
+          <div class="section-rule"></div>
+          <div class="parameter-heading"><div><p class="section-kicker">02 / RESPONSE INPUTS</p><h3>Adjust assumptions</h3></div><span class="parameter-mark">↗</span></div>
+          <div class="range-field">
+            <div class="range-label"><label for="response-delay">Response delay</label><output id="delay-value" for="response-delay">30 min</output></div>
+            <input id="response-delay" type="range" min="0" max="180" step="15" value="30">
+            <div class="range-ends"><span>Immediate</span><span>180 min</span></div>
+          </div>
+          <div class="range-field">
+            <div class="range-label"><label for="response-units">Response capacity</label><output id="units-value" for="response-units">3 units</output></div>
+            <input id="response-units" type="range" min="0" max="20" step="1" value="3">
+            <div class="range-ends"><span>0 units</span><span>20 units</span></div>
+          </div>
+          <div class="range-field">
+            <div class="range-label"><label for="intensity">Incident intensity</label><output id="intensity-value" for="intensity">1.00×</output></div>
+            <input id="intensity" type="range" min="0.5" max="1.5" step="0.05" value="1">
+            <div class="range-ends"><span>0.50×</span><span>1.50×</span></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="horizon">Simulation horizon</label>
+            <div class="select-wrap"><select id="horizon"><option value="120">2 hours</option><option value="240" selected>4 hours</option><option value="360">6 hours</option><option value="480">8 hours</option><option value="720">12 hours</option></select><span aria-hidden="true">⌄</span></div>
+          </div>
+          <button id="run-button" class="run-button" type="button" disabled><span class="button-symbol" aria-hidden="true">▶</span><span>Run simulation</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+          <p id="run-status" class="run-status" role="status" aria-live="polite">Connecting to the local simulation engine.</p>
+        </aside>
+
+        <section class="panel results-panel" aria-labelledby="results-title">
+          <div class="panel-heading results-heading">
+            <div><p class="section-kicker">03 / LIVE MODEL OUTPUT</p><h2 id="results-title">Impact overview</h2></div>
+            <div class="result-badge" id="result-badge"><span class="badge-dot"></span><span>AWAITING RUN</span></div>
+          </div>
+          <div class="metric-grid" aria-live="polite">
+            <article class="metric-card metric-primary"><div class="metric-topline"><span>PEAK RISK INDEX</span><span class="metric-glyph" aria-hidden="true">◒</span></div><div class="metric-value" id="risk-value">—<small>/ 100</small></div><div class="metric-foot" id="risk-caption">Run a scenario to calculate</div></article>
+            <article class="metric-card"><div class="metric-topline"><span>PEOPLE EXPOSED*</span><span class="metric-glyph" aria-hidden="true">◎</span></div><div class="metric-value" id="population-value">—</div><div class="metric-foot">Illustrative exposure proxy</div></article>
+            <article class="metric-card"><div class="metric-topline"><span>ASSETS IMPACTED</span><span class="metric-glyph" aria-hidden="true">⌘</span></div><div class="metric-value" id="assets-value">—</div><div class="metric-foot" id="assets-caption">Across selected network</div></article>
+            <article class="metric-card"><div class="metric-topline"><span>RECOVERY SIGNAL</span><span class="metric-glyph" aria-hidden="true">↗</span></div><div class="metric-value metric-recovery" id="recovery-value">—</div><div class="metric-foot" id="recovery-caption">Time to modeled low impact</div></article>
+          </div>
+          <div class="chart-card">
+            <div class="chart-heading"><div><h3>Disruption trajectory</h3><p>Criticality-weighted asset impact over the simulation horizon</p></div><span class="chart-unit">RISK INDEX / 100</span></div>
+            <div class="chart-legend"><span><i class="legend-line"></i> Modeled impact</span><span><i class="legend-guide"></i> 40 / elevated reference</span></div>
+            <div class="chart-wrap"><svg id="risk-chart" viewBox="0 0 720 220" role="img" aria-label="Risk index timeline will appear after a simulation run"><text x="360" y="112" text-anchor="middle" class="chart-empty">Run a simulation to generate the trajectory</text></svg></div>
+            <div class="chart-x-labels"><span>START</span><span id="chart-mid-label">+ 2 HOURS</span><span id="chart-end-label">+ 4 HOURS</span></div>
+          </div>
+          <div class="lower-grid">
+            <section class="subpanel" aria-labelledby="asset-impact-title"><div class="subpanel-heading"><div><p class="section-kicker">NETWORK HEALTH</p><h3 id="asset-impact-title">Asset impact ranking</h3></div><span class="subpanel-count" id="asset-result-count">0</span></div><div id="asset-results" class="asset-results"><p class="empty-state">Asset outcomes will appear here after the first run.</p></div></section>
+            <section class="subpanel" aria-labelledby="timeline-title"><div class="subpanel-heading"><div><p class="section-kicker">EXERCISE TRACE</p><h3 id="timeline-title">Key checkpoints</h3></div><span class="subpanel-count">15 MIN</span></div><div id="checkpoint-list" class="checkpoint-list"><p class="empty-state">No checkpoints generated.</p></div></section>
+          </div>
+          <p class="model-disclaimer"><span aria-hidden="true">ⓘ</span> *Population-at-risk is a modeled exposure proxy, not a count of people in danger. MIND outputs are for facilitated exercises only and must not be used as operational safety decisions.</p>
+        </section>
+      </section>
+    </main>
+    <footer class="footer"><span> MIND <span class="footer-divider">/</span> MAJOR INCIDENT SIMULATION &amp; DIGITAL TWIN</span><span>LOCAL-FIRST · DETERMINISTIC · EXERCISE USE</span></footer>
+  </div>
+</body>
+</html>

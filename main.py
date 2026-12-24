@@ -1,10 +1,5 @@
-"""
-MIND_Major_Incident_Simulation_and_Digital_Twin
-"""
-
-def main():
-    print("Project initialized successfully.")
-
+"""Command-line launcher for MIND."""
+from mind.cli import main
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
