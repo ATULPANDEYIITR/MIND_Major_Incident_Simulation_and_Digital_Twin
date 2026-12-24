@@ -1,16 +1,16 @@
 """Domain models and strict validation for MIND simulations."""
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
 import re
+from dataclasses import dataclass
 
 _ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{1,47}$")
 
 
 def _bounded_number(name: str, value: object, minimum: float, maximum: float) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{name} must be a number")
+        raise TypeError(f"{name} must be a number")
     result = float(value)
     if not math.isfinite(result) or not minimum <= result <= maximum:
         raise ValueError(f"{name} must be between {minimum:g} and {maximum:g}")
@@ -19,7 +19,7 @@ def _bounded_number(name: str, value: object, minimum: float, maximum: float) ->
 
 def _bounded_integer(name: str, value: object, minimum: int, maximum: int) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
-        raise ValueError(f"{name} must be an integer")
+        raise TypeError(f"{name} must be an integer")
     if not minimum <= value <= maximum:
         raise ValueError(f"{name} must be between {minimum} and {maximum}")
     return value

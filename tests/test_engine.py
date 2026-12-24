@@ -28,7 +28,7 @@ class ModelValidationTests(unittest.TestCase):
             )
 
     def test_parameters_reject_booleans_and_out_of_range_values(self):
-        with self.assertRaisesRegex(ValueError, "response_units must be an integer"):
+        with self.assertRaisesRegex(TypeError, "response_units must be an integer"):
             SimulationParameters(response_units=True)
         with self.assertRaisesRegex(ValueError, "intensity_multiplier"):
             SimulationParameters(intensity_multiplier=2.0)

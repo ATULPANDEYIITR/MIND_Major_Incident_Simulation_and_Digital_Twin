@@ -1,11 +1,13 @@
 """Hardened standard-library HTTP interface for MIND."""
 from __future__ import annotations
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
 import json
-from pathlib import Path
 import threading
-from urllib.parse import unquote, urlsplit
 import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
 from . import __version__
 from .catalog import SCENARIOS, get_scenario
 from .engine import run_simulation
@@ -174,7 +176,7 @@ class MindRequestHandler(BaseHTTPRequestHandler):
         except KeyError:
             self._error(404, "scenario_not_found", "The requested scenario does not exist")
             return
-        except ValueError as exc:
+        except (TypeError, ValueError) as exc:
             self._error(400, "validation_error", str(exc))
             return
         result = run_simulation(scenario, parameters)

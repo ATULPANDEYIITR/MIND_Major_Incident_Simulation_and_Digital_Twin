@@ -1,8 +1,10 @@
 """CLI commands for serving and exercising the MIND model."""
 from __future__ import annotations
+
 import argparse
 import json
 import os
+
 from . import __version__
 from .catalog import SCENARIOS, get_scenario
 from .engine import run_simulation
@@ -69,6 +71,6 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--port must be between 1 and 65535")
     try:
         return args.handler(args)
-    except (ValueError, KeyError) as exc:
+    except (TypeError, ValueError, KeyError) as exc:
         parser.error(str(exc))
     return 2
