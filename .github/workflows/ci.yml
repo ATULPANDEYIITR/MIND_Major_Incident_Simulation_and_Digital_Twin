@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install development linter
+        run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
+      - name: Lint Python sources
+        run: ruff check mind tests main.py
+      - name: Compile Python sources
+        run: python -m compileall -q mind main.py tests
+      - name: Run unit and HTTP integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate CLI entry points
+        run: |
+          python main.py --version
+          python main.py scenarios
+          python main.py simulate --scenario industrial_fire --horizon 60 > /tmp/mind-simulation.json
+          python -c "import json; data=json.load(open('/tmp/mind-simulation.json', encoding='utf-8')); assert data['summary']['asset_count'] > 0"
+
+  cpp:
+    name: C++17 build and CTest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

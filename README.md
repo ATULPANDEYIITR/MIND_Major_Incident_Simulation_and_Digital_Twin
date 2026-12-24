@@ -1,1 +1,180 @@
-# MIND_Major_Incident_Simulation_and_Digital_Twin
+# MIND — Major Incident Simulation and Digital Twin
+
+MIND is a local-first, interactive exercise environment for exploring how a major incident can affect a network of dependent assets. Select a generic scenario, adjust response assumptions, run a deterministic simulation, and inspect the impact trajectory, asset ranking, and modeled recovery signal.
+
+> **Safe-use boundary:** MIND is an illustrative training and planning aid. It is not a calibrated digital twin of a real site, an emergency dispatch system, a certified engineering model, or a substitute for incident command, field verification, or approved emergency procedures. Never use its scores or population exposure proxy to make live safety decisions.
+
+## What is included
+
+- **Interactive dashboard:** responsive, keyboard-accessible control room with scenario selection, response controls, risk trajectory, asset impact ranking, and exercise checkpoints.
+- **Scenario library:** generic industrial fire, urban flood disruption, and regional utility outage exercises. Each contains a small directed asset-dependency graph.
+- **Deterministic simulation engine:** 15-minute steps, bounded parameters, response-delay and response-capacity assumptions, dependency propagation, weighted impact scoring, and a transparent low-impact recovery signal.
+- **HTTP API:** health, scenario catalogue, simulation creation, and in-memory run retrieval endpoints.
+- **Command line:** list scenarios or run a simulation without starting the web server.
+- **C++17 reference target:** independently buildable weighted-risk calculation and CTest smoke test.
+- **Delivery baseline:** Python tests, GitHub Actions CI, Dockerfile, security defaults, and architecture/model notes.
+
+## Requirements
+
+- Python 3.11 or later.
+- CMake 3.20 or later and a C++17 compiler for the optional reference target.
+- No Python runtime packages or external browser assets are required.
+
+## Quick start
+
+From the repository root:
+
+```bash
+python main.py serve
+```
+
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080). The server binds to loopback by default. Stop it with `Ctrl+C`.
+
+### Windows PowerShell
+
+```powershell
+py -3 main.py serve
+```
+
+To choose another local port:
+
+```powershell
+$env:MIND_PORT = "8090"
+py -3 main.py serve
+```
+
+The application reads `MIND_HOST` and `MIND_PORT` from the process environment. `.env.example` is a configuration template; the app does not load `.env` files automatically.
+
+## Command-line usage
+
+List the built-in scenarios:
+
+```bash
+python main.py scenarios
+```
+
+Run a scenario and print the complete JSON result:
+
+```bash
+python main.py simulate \
+  --scenario industrial_fire \
+  --response-delay 30 \
+  --response-units 3 \
+  --intensity 1.0 \
+  --horizon 240
+```
+
+Available scenario IDs are `industrial_fire`, `urban_flooding`, and `utility_outage`.
+
+## Simulation inputs
+
+| Input | Allowed range | Default | Meaning |
+|---|---:|---:|---|
+| Response delay | 0–180 minutes | 30 | Minutes before modeled response capacity begins contributing |
+| Response capacity | 0–20 units | 3 | Abstract response-capacity units; not real staffing or equipment counts |
+| Intensity multiplier | 0.50–1.50 | 1.00 | Relative adjustment to the scenario's normalized starting intensity |
+| Horizon | 60–720 minutes, in 15-minute steps | 240 | Duration of the exercise model |
+
+The impact score is a criticality-weighted mean of the peak modeled asset impact, scaled to 0–100. The exposure proxy is derived from the scenario's configured population, modeled pressure, and weighted impact. Asset impact is influenced by direct scenario pressure and by dependencies. Response contribution ramps after the selected delay and is capped in this simplified model.
+
+These equations are intentionally transparent and simplified. They are not calibrated to a facility, geography, hazard, or response organization. Review [the model assumptions](docs/model.md) before using results in an exercise.
+
+## HTTP API
+
+The dashboard and API use the same origin. All API responses are JSON.
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Process readiness and version |
+| `GET` | `/api/scenarios` | Scenario catalogue with asset definitions |
+| `GET` | `/api/scenarios/{scenario_id}` | One scenario and its asset graph |
+| `POST` | `/api/simulations` | Validate inputs and run a simulation |
+| `GET` | `/api/simulations/{run_id}` | Retrieve a run stored in this process |
+
+Example request:
+
+```json
+{
+  "scenario_id": "industrial_fire",
+  "response_delay_minutes": 30,
+  "response_units": 3,
+  "intensity_multiplier": 1.0,
+  "horizon_minutes": 240
+}
+```
+
+Example using `curl`:
+
+```bash
+curl -sS http://127.0.0.1:8080/api/simulations \
+  -H 'Content-Type: application/json' \
+  -d '{"scenario_id":"industrial_fire","response_delay_minutes":30,"response_units":3,"intensity_multiplier":1.0,"horizon_minutes":240}'
+```
+
+The create endpoint returns HTTP `201`, a generated `run_id`, the summary, a 15-minute timeline, and per-asset results. Request bodies are capped at 16 KiB. Unknown fields and out-of-range values are rejected. Run history is held in memory, capped at 100 recent runs, and cleared when the process stops.
+
+## Tests and development
+
+Install the development linter, then run lint, bytecode, and test checks:
+
+```bash
+python -m pip install -r requirements-dev.txt
+ruff check mind tests main.py
+python -m compileall -q mind main.py tests
+python -m unittest discover -s tests -v
+```
+
+Build and test the C++17 reference target:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+GitHub Actions runs Ruff linting, compilation, unit/integration tests, and CLI smoke checks across Python 3.11, 3.12, and 3.13, plus the C++17 build and CTest. The project runtime has no third-party Python dependencies.
+
+## Configuration
+
+| Variable | Default | Description |
+|---|---|---|
+| `MIND_HOST` | `127.0.0.1` | Interface to bind. Keep loopback for single-user local operation. |
+| `MIND_PORT` | `8080` | TCP port for the dashboard and API (`1`–`65535`). |
+
+Do not expose the unauthenticated development API directly to the public internet. The Docker image binds inside the container on `0.0.0.0` so a container port can be published; place it behind a trusted TLS reverse proxy and an authentication/access-control layer before remote use.
+
+## Container
+
+Build and run locally:
+
+```bash
+docker build -t mind-incident-twin:local .
+docker run --rm -p 8080:8080 mind-incident-twin:local
+```
+
+Then open [http://127.0.0.1:8080](http://127.0.0.1:8080). The image runs as a non-root user and includes a health check. No live deployment is configured by this repository.
+
+## Architecture and security
+
+- [Architecture overview](docs/architecture.md)
+- [Simulation model and assumptions](docs/model.md)
+- [Security and safe operation](docs/security.md)
+- [Deployment guide](docs/deployment.md)
+
+The app uses the Python standard-library HTTP server and serves only three allow-listed static files. It sets a restrictive same-origin Content Security Policy, `X-Content-Type-Options`, frame, referrer, and permissions headers. It does not include authentication, persistence, external telemetry, external maps, or live incident feeds.
+
+## Troubleshooting
+
+**Port 8080 is already in use.** Set `MIND_PORT` to another available port or pass `--port` through your environment.
+
+**The dashboard says the engine is unavailable.** Confirm the server process is still running and that the browser is using the same host and port printed by the CLI. Check `/api/health`.
+
+**A simulation request is rejected.** Check the scenario ID, use a JSON object with `Content-Type: application/json`, remove unsupported fields, and keep all values within the documented ranges. The horizon must be a multiple of 15 minutes.
+
+**A recovery time is shown as “Not reached”.** The modeled weighted asset impact did not fall to the low-impact threshold during the selected horizon. Increase the exercise horizon or compare different assumptions; do not interpret this as a real incident outcome.
+
+**A previous run cannot be retrieved.** Run history is in process memory only. A server restart clears it, and older runs are removed after the 100-run limit is reached.
+
+## Project status
+
+See [PLAN.md](PLAN.md), [PROGRESS.md](PROGRESS.md), and [CHANGELOG.md](CHANGELOG.md) for delivery scope and current project status.

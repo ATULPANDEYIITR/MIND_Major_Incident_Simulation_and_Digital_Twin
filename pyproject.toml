@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mind-incident-twin"
+version = "1.0.0"
+description = "Local-first major incident simulation and digital twin exercise tool"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Atul Pandey" }]
+dependencies = []
+
+[project.scripts]
+mind = "mind.cli:main"
+
+[tool.setuptools]
+packages = ["mind"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+mind = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.unittest]
+start-directory = "tests"

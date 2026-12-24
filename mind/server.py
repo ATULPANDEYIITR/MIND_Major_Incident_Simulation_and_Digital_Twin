@@ -109,6 +109,21 @@ class MindRequestHandler(BaseHTTPRequestHandler):
     def do_HEAD(self) -> None:
         self.do_GET()
 
+    def _method_not_allowed(self) -> None:
+        self._error(405, "method_not_allowed", "This HTTP method is not supported for the requested resource")
+
+    def do_PUT(self) -> None:
+        self._method_not_allowed()
+
+    def do_PATCH(self) -> None:
+        self._method_not_allowed()
+
+    def do_DELETE(self) -> None:
+        self._method_not_allowed()
+
+    def do_OPTIONS(self) -> None:
+        self._method_not_allowed()
+
     def do_POST(self) -> None:
         if urlsplit(self.path).path != "/api/simulations":
             self._error(404, "not_found", "Resource not found")
@@ -171,5 +186,4 @@ class MindRequestHandler(BaseHTTPRequestHandler):
         self._send_json(201, {"run_id": run_id, "result": result})
 
     def log_message(self, format: str, *args) -> None:
-        # Keep console logs useful without recording request bodies or user-supplied data.
         super().log_message(format, *args)

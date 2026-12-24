@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+venv
+build
+cmake-build-*
+__pycache__
+*.pyc
+*.pyo
+*.log
+.env
+.env.*
+!.env.example
+tests
+docs

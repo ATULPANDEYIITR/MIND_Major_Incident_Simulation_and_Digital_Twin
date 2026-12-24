@@ -4,6 +4,7 @@ import unittest
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+
 from mind.server import MAX_BODY_BYTES, MindRequestHandler
 
 
@@ -81,6 +82,14 @@ class ServerIntegrationTests(unittest.TestCase):
         self.assertEqual(body["error"]["code"], "invalid_json")
         status, _, body = self.post(b"x" * (MAX_BODY_BYTES + 1))
         self.assertEqual(status, 413)
+
+    def test_unsupported_methods_are_rejected_as_json(self):
+        request = Request(self.base_url + "/api/health", method="DELETE")
+        with self.assertRaises(HTTPError) as context:
+            urlopen(request, timeout=3)
+        self.assertEqual(context.exception.code, 405)
+        payload = json.loads(context.exception.read())
+        self.assertEqual(payload["error"]["code"], "method_not_allowed")
 
     def test_unknown_static_path_is_not_served(self):
         with self.assertRaises(HTTPError) as context:
