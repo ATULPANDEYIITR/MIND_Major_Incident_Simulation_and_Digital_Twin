@@ -188,4 +188,7 @@ class MindRequestHandler(BaseHTTPRequestHandler):
         self._send_json(201, {"run_id": run_id, "result": result})
 
     def log_message(self, format: str, *args) -> None:
-        super().log_message(format, *args)
+        # The default handler logs client IP addresses and full request targets.
+        # Keep those identifiers out of application logs; production ingress
+        # logging should be configured independently with an approved policy.
+        return None

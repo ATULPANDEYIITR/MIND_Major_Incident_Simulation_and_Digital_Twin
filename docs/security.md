@@ -8,11 +8,12 @@
 - Request values are type- and range-checked; booleans are not accepted as integers.
 - Static content is served from a fixed allow-list; URL paths are never joined to arbitrary filesystem paths.
 - Responses include content-type, no-sniff, frame, referrer, and content-security headers.
+- The built-in HTTP access logger is suppressed because its default output includes client IP addresses and full request targets.
 - No credentials, user accounts, external telemetry, or third-party network calls are required.
 
 ## Remote deployment
 
-Loopback binding is a safe local default, not a complete remote-access security model. Before remote exposure, place the service behind an authenticated TLS reverse proxy, restrict network access, set operational logging and monitoring, and review the threat model for the deployment environment. Do not expose the unauthenticated demo API directly to the public internet.
+Loopback binding is a safe local default, not a complete remote-access security model. Before remote exposure, place the service behind an authenticated TLS reverse proxy, restrict network access, set operational logging and monitoring, and review the threat model for the deployment environment. Configure any reverse-proxy or platform logs under an approved privacy and retention policy. Do not expose the unauthenticated demo API directly to the public internet.
 
 ## Data handling
 

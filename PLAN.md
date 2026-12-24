@@ -13,18 +13,19 @@ MIND (Major Incident Simulation and Digital Twin) is a local-first training and 
 - [x] A responsive, keyboard-accessible dashboard supports scenario selection and simulation runs without external CDNs.
 - [x] Unit and HTTP integration tests cover normal operation, invalid input, limits, and important edge cases.
 - [x] The C++17 target builds cleanly and has a CTest smoke test.
-- [x] CI is configured for linting, Python tests, CLI checks, and the C++ build/test on supported runners.
+- [x] CI runs linting, tests, CLI checks, and the C++ build/test on supported Python versions.
 - [x] Security defaults, container configuration, environment examples, and troubleshooting guidance are documented.
 - [x] README, CHANGELOG, .env.example, .gitignore, PROGRESS, and architecture/model/security/deployment docs are current.
-- [ ] A fresh clone is installed, built, tested, and run using only the README; a release is tagged when the available tooling permits.
+- [x] A clean GitHub Actions checkout completed compilation, tests, CLI checks, and C++ build/test.
+- [ ] Create the requested `backup-before-agent` annotated tag and a release when tag/release creation is available through the connected GitHub tooling.
 
 ## Prioritized milestones
 
 1. **Foundation and model contract**: completed. Scope, architecture, simulation assumptions, and safe-use boundaries are documented.
 2. **Simulation core**: completed. Validated models, deterministic propagation, three generic scenarios, CLI workflows, and C++17 smoke target are implemented.
 3. **Application layer**: completed. A bounded HTTP API and responsive dashboard are implemented.
-4. **Quality and delivery**: completed in code. Unit/integration tests, CMake/CTest checks, CI, container configuration, and documentation are in place; hosted CI result is being verified.
-5. **Verification and release**: pending fresh-clone verification and release tagging because the execution environment cannot resolve GitHub and the connected GitHub operations do not expose tag creation.
+4. **Quality and delivery**: completed in code. Unit/integration tests, CMake/CTest checks, CI, container configuration, and documentation are in place.
+5. **Verification and release**: CI passed on Python 3.11, 3.12, and 3.13 and on C++17. A local fresh clone and Docker image build remain blocked by the execution environment. The connected GitHub tools do not expose tag/release creation.
 
 ## Engineering decisions
 

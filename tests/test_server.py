@@ -1,7 +1,9 @@
 import json
 import threading
 import unittest
+from contextlib import redirect_stderr
 from http.server import ThreadingHTTPServer
+from io import StringIO
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -90,6 +92,13 @@ class ServerIntegrationTests(unittest.TestCase):
         self.assertEqual(context.exception.code, 405)
         payload = json.loads(context.exception.read())
         self.assertEqual(payload["error"]["code"], "method_not_allowed")
+
+    def test_default_access_log_does_not_emit_client_metadata(self):
+        handler = object.__new__(MindRequestHandler)
+        stream = StringIO()
+        with redirect_stderr(stream):
+            handler.log_message("%s", "GET /sensitive-target?q=private")
+        self.assertEqual(stream.getvalue(), "")
 
     def test_unknown_static_path_is_not_served(self):
         with self.assertRaises(HTTPError) as context:
