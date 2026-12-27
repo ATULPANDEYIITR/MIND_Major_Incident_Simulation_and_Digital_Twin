@@ -91,6 +91,11 @@
             <article class="metric-card"><div class="metric-topline"><span>ASSETS IMPACTED</span><span class="metric-glyph" aria-hidden="true">⌘</span></div><div class="metric-value" id="assets-value">—</div><div class="metric-foot" id="assets-caption">Across selected network</div></article>
             <article class="metric-card"><div class="metric-topline"><span>RECOVERY SIGNAL</span><span class="metric-glyph" aria-hidden="true">↗</span></div><div class="metric-value metric-recovery" id="recovery-value">—</div><div class="metric-foot" id="recovery-caption">Time to modeled low impact</div></article>
           </div>
+          <div class="analysis-toolbar" aria-label="Run analysis actions">
+            <button id="compare-button" class="secondary-button" type="button" disabled>Compare response plans</button>
+            <button id="export-button" class="secondary-button" type="button" disabled>Export run CSV</button>
+          </div>
+          <section id="comparison-results" class="comparison-results" aria-live="polite" aria-label="Response plan comparison"></section>
           <div class="chart-card">
             <div class="chart-heading"><div><h3>Disruption trajectory</h3><p>Criticality-weighted asset impact over the simulation horizon</p></div><span class="chart-unit">RISK INDEX / 100</span></div>
             <div class="chart-legend"><span><i class="legend-line"></i> Modeled impact</span><span><i class="legend-guide"></i> 40 / elevated reference</span></div>
