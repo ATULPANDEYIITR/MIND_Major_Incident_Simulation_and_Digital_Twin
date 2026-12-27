@@ -141,7 +141,7 @@ The comparison endpoint accepts at most five variants and does not add them to s
 
 ### Run traceability and CSV export
 
-Every saved API run includes `run_metadata` with a generated run ID, UTC creation timestamp, engine version, deterministic flag, and SHA-256 input fingerprint. The fingerprint covers the normalized scenario ID, validated parameters, and engine version. It supports identifying equivalent inputs; it is not a cryptographic signature or a guarantee of model validity.
+Every saved API run includes `run_metadata` with a generated run ID, UTC creation timestamp, engine version, deterministic flag, and SHA-256 input fingerprint. The fingerprint covers the normalized scenario definition (including its asset dependency graph), validated parameters, and engine version. It supports identifying equivalent inputs; it is not a cryptographic signature or a guarantee of model validity.
 
 Download the run as a CSV file:
 

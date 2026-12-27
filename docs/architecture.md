@@ -42,7 +42,7 @@ The server uses only the Python standard library. It stores run results in proce
 - `GET /api/simulations/{run_id}/export?format=csv`: download run metadata, summary, timeline, and asset outcomes as CSV.
 - `POST /api/simulations/compare`: compare 2–5 parameter variants for one scenario against the first variant.
 
-Simulation and comparison requests are bounded to a 16 KiB JSON body. Comparison batches are capped at five variants and reuse the same domain validation as ordinary simulations. Each saved run includes a UTC timestamp and SHA-256 fingerprint of its normalized scenario, parameters, and engine version. CSV exports are generated from the in-memory run record and do not create server-side files. The server does not accept arbitrary filesystem paths, proxy external URLs, or expose a write API for scenario definitions.
+Simulation and comparison requests are bounded to a 16 KiB JSON body. Comparison batches are capped at five variants and reuse the same domain validation as ordinary simulations. Each saved run includes a UTC timestamp and SHA-256 fingerprint of the normalized scenario definition (including its asset dependency graph), parameters, and engine version. CSV exports are generated from the in-memory run record and do not create server-side files. The server does not accept arbitrary filesystem paths, proxy external URLs, or expose a write API for scenario definitions.
 
 ## Operational model
 

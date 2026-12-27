@@ -69,7 +69,7 @@
 
 ### Implemented on `feature/exercise-comparison-and-audit-exports`
 - Added a bounded response-plan comparison endpoint for 2–5 validated variants, including deltas against the first variant.
-- Added run provenance metadata: generated run ID, UTC timestamp, engine version, deterministic marker, and SHA-256 fingerprint of normalized inputs.
+- Added run provenance metadata: generated run ID, UTC timestamp, engine version, deterministic marker, and SHA-256 fingerprint of the normalized scenario definition and validated inputs.
 - Added CSV export for run metadata, summary metrics, all timeline checkpoints, and asset outcomes.
 - Added dashboard controls for comparing response assumptions and downloading the latest run as CSV.
 - Added integration tests for comparison limits, duplicate labels, validation failures, run fingerprints, CSV structure, unknown run IDs, and unsupported export formats.

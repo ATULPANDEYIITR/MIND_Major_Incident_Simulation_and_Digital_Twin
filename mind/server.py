@@ -7,7 +7,7 @@ import io
 import json
 import threading
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -177,7 +177,7 @@ class MindRequestHandler(BaseHTTPRequestHandler):
 
         run_id = uuid.uuid4().hex
         normalized_input = {
-            "scenario_id": scenario.scenario_id,
+            "scenario": scenario_to_dict(scenario),
             "parameters": self._parameter_dict(parameters),
             "engine_version": ENGINE_VERSION,
         }
@@ -187,7 +187,7 @@ class MindRequestHandler(BaseHTTPRequestHandler):
         result = run_simulation(scenario, parameters)
         result["run_metadata"] = {
             "run_id": run_id,
-            "created_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace(
+            "created_at_utc": datetime.now(UTC).isoformat(timespec="seconds").replace(
                 "+00:00", "Z"
             ),
             "input_fingerprint": fingerprint,

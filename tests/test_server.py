@@ -76,6 +76,16 @@ class ServerIntegrationTests(unittest.TestCase):
         self.assertEqual(read_status, 200)
         self.assertEqual(saved["result"], body["result"])
 
+    def test_input_fingerprint_is_stable_for_equivalent_validated_inputs(self):
+        first_status, _, first = self.post({"scenario_id": "industrial_fire"})
+        second_status, _, second = self.post({"scenario_id": "industrial_fire"})
+        self.assertEqual(first_status, 201)
+        self.assertEqual(second_status, 201)
+        first_metadata = first["result"]["run_metadata"]
+        second_metadata = second["result"]["run_metadata"]
+        self.assertNotEqual(first["run_id"], second["run_id"])
+        self.assertEqual(first_metadata["input_fingerprint"], second_metadata["input_fingerprint"])
+
     def test_run_csv_export_contains_metadata_timeline_and_assets(self):
         status, _, body = self.post({"scenario_id": "industrial_fire"})
         self.assertEqual(status, 201)
