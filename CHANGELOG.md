@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+- Add reproducible run metadata with UTC creation timestamps and SHA-256 input fingerprints.
+- Add bounded 2–5 variant response-plan comparison API and dashboard comparison table.
+- Add downloadable CSV audit export covering run metadata, summary, time-series checkpoints, and asset outcomes.
+- Expand HTTP integration coverage for comparisons, validation boundaries, run metadata, and exports.
+
+# Changelog
+
 All notable project changes are recorded here.
 
 ## [1.0.0] - 2026-12-24

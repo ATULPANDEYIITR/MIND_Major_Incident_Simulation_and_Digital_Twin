@@ -63,3 +63,18 @@
 - Keep model assumptions visible and avoid presenting illustrative simulation outputs as real-world predictions.
 - Do not provision paid services, modify repository visibility, or change licensing.
 - Do not describe a Docker build, production deployment, annotated tag, or release as completed unless it has been verified.
+
+
+## Session: 2026-12-27 — Exercise comparison and run auditability
+
+### Implemented on `feature/exercise-comparison-and-audit-exports`
+- Added a bounded response-plan comparison endpoint for 2–5 validated variants, including deltas against the first variant.
+- Added run provenance metadata: generated run ID, UTC timestamp, engine version, deterministic marker, and SHA-256 fingerprint of normalized inputs.
+- Added CSV export for run metadata, summary metrics, all timeline checkpoints, and asset outcomes.
+- Added dashboard controls for comparing response assumptions and downloading the latest run as CSV.
+- Added integration tests for comparison limits, duplicate labels, validation failures, run fingerprints, CSV structure, unknown run IDs, and unsupported export formats.
+- Added Node.js syntax validation to the Python CI matrix and updated product, architecture, security, and changelog documentation.
+
+### Verification status
+- GitHub Actions validation is pending publication of this branch.
+- The comparison feature remains an illustrative training and sensitivity-analysis capability. It is not a response recommendation or a live incident-management integration.

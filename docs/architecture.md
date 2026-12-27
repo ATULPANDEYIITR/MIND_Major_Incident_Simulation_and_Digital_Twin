@@ -28,7 +28,7 @@ The server uses only the Python standard library. It stores run results in proce
 - `mind.models`: immutable domain types and validation.
 - `mind.catalog`: generic training scenarios and asset dependency graphs.
 - `mind.engine`: deterministic time-step calculation and result summaries.
-- `mind.server`: bounded JSON parsing, API routing, static asset allow-list, response security headers, and in-memory run storage.
+- `mind.server`: bounded JSON parsing, API routing, static asset allow-list, response security headers, in-memory run storage, run fingerprints, CSV exports, and bounded response-plan comparisons.
 - `mind.static`: accessible responsive dashboard.
 - `main.py`: command-line interface for serving, listing scenarios, and running a local simulation.
 
@@ -38,9 +38,9 @@ The server uses only the Python standard library. It stores run results in proce
 - `GET /api/scenarios`: scenario catalogue summary.
 - `GET /api/scenarios/{scenario_id}`: one scenario and its asset graph.
 - `POST /api/simulations`: run a scenario using validated parameters.
-- `GET /api/simulations/{run_id}`: retrieve a run created by this process.
+- `GET /api/simulations/{run_id}`: retrieve a run created by this process.\n- `GET /api/simulations/{run_id}/export?format=csv`: download run metadata, summary, timeline, and asset outcomes as CSV.\n- `POST /api/simulations/compare`: compare 2–5 parameter variants for one scenario against the first variant.
 
-Simulation requests are bounded to a 16 KiB JSON body. The server does not accept arbitrary filesystem paths, proxy external URLs, or expose a write API for scenario definitions.
+Simulation and comparison requests are bounded to a 16 KiB JSON body. Comparison batches are capped at five variants and reuse the same domain validation as ordinary simulations. Each saved run includes a UTC timestamp and SHA-256 fingerprint of its normalized scenario, parameters, and engine version. CSV exports are generated from the in-memory run record and do not create server-side files. The server does not accept arbitrary filesystem paths, proxy external URLs, or expose a write API for scenario definitions.
 
 ## Operational model
 

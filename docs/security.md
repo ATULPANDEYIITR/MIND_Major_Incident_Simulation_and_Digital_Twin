@@ -9,7 +9,7 @@
 - Static content is served from a fixed allow-list; URL paths are never joined to arbitrary filesystem paths.
 - Responses include content-type, no-sniff, frame, referrer, and content-security headers.
 - The built-in HTTP access logger is suppressed because its default output includes client IP addresses and full request targets.
-- No credentials, user accounts, external telemetry, or third-party network calls are required.
+- No credentials, user accounts, external telemetry, or third-party network calls are required.\n- Run exports are generated in memory from a run ID created by the application; no user-supplied filename or filesystem path is accepted.\n- Comparison requests use the same strict parameter validation, have a five-variant ceiling, and are bounded by the shared request-body limit.\n- Run fingerprints are SHA-256 identifiers for reproducibility, not signatures or proof that a model is accurate.
 
 ## Remote deployment
 
@@ -17,7 +17,7 @@ Loopback binding is a safe local default, not a complete remote-access security 
 
 ## Data handling
 
-Simulation runs are held in memory and disappear when the process exits. The application does not collect personal data. Do not enter names, personal records, exact sensitive infrastructure layouts, or confidential operational details into an exercise scenario.
+Simulation runs are held in memory and disappear when the process exits. CSV exports contain scenario identifiers, model parameters, generated outcomes, timestamps, and run fingerprints. The application does not collect personal data. Do not enter names, personal records, exact sensitive infrastructure layouts, or confidential operational details into an exercise scenario.
 
 ## Safe-use boundary
 
