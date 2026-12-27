@@ -6,8 +6,6 @@
 - Add downloadable CSV audit export covering run metadata, summary, time-series checkpoints, and asset outcomes.
 - Expand HTTP integration coverage for comparisons, validation boundaries, run metadata, and exports.
 
-# Changelog
-
 All notable project changes are recorded here.
 
 ## [1.0.0] - 2026-12-24

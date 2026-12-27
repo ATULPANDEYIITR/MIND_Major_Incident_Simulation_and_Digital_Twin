@@ -81,7 +81,7 @@ These equations are intentionally transparent and simplified. They are not calib
 
 ## HTTP API
 
-The dashboard and API use the same origin. All API responses are JSON.
+The dashboard and API use the same origin. API responses are JSON except for the CSV export endpoint.
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -89,7 +89,9 @@ The dashboard and API use the same origin. All API responses are JSON.
 | `GET` | `/api/scenarios` | Scenario catalogue with asset definitions |
 | `GET` | `/api/scenarios/{scenario_id}` | One scenario and its asset graph |
 | `POST` | `/api/simulations` | Validate inputs and run a simulation |
-| `GET` | `/api/simulations/{run_id}` | Retrieve a run stored in this process |\n| `GET` | `/api/simulations/{run_id}/export?format=csv` | Download run metadata, summary, timeline, and asset outcomes |\n| `POST` | `/api/simulations/compare` | Compare 2–5 parameter variants for one scenario |
+| `GET` | `/api/simulations/{run_id}` | Retrieve a run stored in this process |
+| `GET` | `/api/simulations/{run_id}/export?format=csv` | Download run metadata, summary, timeline, and asset outcomes |
+| `POST` | `/api/simulations/compare` | Compare 2–5 parameter variants for one scenario |
 
 Example request:
 

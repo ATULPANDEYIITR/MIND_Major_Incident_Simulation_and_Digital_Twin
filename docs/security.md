@@ -9,7 +9,10 @@
 - Static content is served from a fixed allow-list; URL paths are never joined to arbitrary filesystem paths.
 - Responses include content-type, no-sniff, frame, referrer, and content-security headers.
 - The built-in HTTP access logger is suppressed because its default output includes client IP addresses and full request targets.
-- No credentials, user accounts, external telemetry, or third-party network calls are required.\n- Run exports are generated in memory from a run ID created by the application; no user-supplied filename or filesystem path is accepted.\n- Comparison requests use the same strict parameter validation, have a five-variant ceiling, and are bounded by the shared request-body limit.\n- Run fingerprints are SHA-256 identifiers for reproducibility, not signatures or proof that a model is accurate.
+- No credentials, user accounts, external telemetry, or third-party network calls are required.
+- Run exports are generated in memory from a run ID created by the application; no user-supplied filename or filesystem path is accepted.
+- Comparison requests use the same strict parameter validation, have a five-variant ceiling, and are bounded by the shared request-body limit.
+- Run fingerprints are SHA-256 identifiers for reproducibility, not signatures or proof that a model is accurate.
 
 ## Remote deployment
 
