@@ -1,9 +1,9 @@
+import contextlib
+import io
 import json
+import pathlib
 import tempfile
 import unittest
-from contextlib import redirect_stdout
-from io import StringIO
-from pathlib import Path
 
 
 
@@ -34,10 +34,10 @@ class CustomScenarioCliTests(unittest.TestCase):
     def test_validate_scenario_command_emits_normalized_document(self):
         from mind.cli import main
         with tempfile.TemporaryDirectory() as temporary_directory:
-            path = Path(temporary_directory) / "scenario.json"
+            path = pathlib.Path(temporary_directory) / "scenario.json"
             path.write_text(SCENARIO_TEXT, encoding="utf-8")
-            output = StringIO()
-            with redirect_stdout(output):
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
                 exit_code = main(["validate-scenario", str(path)])
         self.assertEqual(exit_code, 0)
         response = json.loads(output.getvalue())
