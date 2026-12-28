@@ -63,3 +63,20 @@
 - Keep model assumptions visible and avoid presenting illustrative simulation outputs as real-world predictions.
 - Do not provision paid services, modify repository visibility, or change licensing.
 - Do not describe a Docker build, production deployment, annotated tag, or release as completed unless it has been verified.
+
+
+## Session: 2026-12-28 — Custom scenario authoring and graph diagnostics
+
+### Implemented on `feat/scenario-authoring-and-graph-intelligence`
+- Added a strict, versioned JSON scenario loader with a 64 KiB file limit, duplicate-key and non-finite-number rejection, exact-field validation, domain-model validation, dependency-reference checks, and DAG cycle rejection.
+- Added `validate-scenario` and `simulate --scenario-file` CLI workflows while preserving the built-in scenario path.
+- Added a generic fictional scenario document for the custom authoring format.
+- Added deterministic dependency graph diagnostics for dependency depth, direct/transitive dependants, source/terminal nodes, structural bottleneck candidates, and a documented structural attention index.
+- Added `analyze` CLI support for built-in and custom scenario files.
+- Added authoring and graph-analysis documentation, README and changelog updates, and a 24-opportunity prioritized assessment roadmap.
+
+### Verification status
+- The first hosted check identified a Ruff import-format issue in the new CLI tests. The test import block was simplified and its whitespace normalized in follow-up commits.
+- The latest GitHub Actions run for the current head is queued. Python compile, test, and CLI results are not yet available for this head.
+- The C++17 target passed on an earlier run of this branch; the C++ check for the latest head is still queued.
+- No local test execution is claimed. The GitHub Actions run is the outstanding verification gate.
