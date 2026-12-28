@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Add strict version-1 JSON custom scenario loading with duplicate-key, field, type, size, finite-number, and dependency DAG validation.
+- Add CLI commands to validate, simulate, and analyze custom scenario files without changing built-in scenario behavior.
+- Add dependency graph diagnostics for graph depth, direct/transitive dependants, source/terminal nodes, and documented structural bottleneck candidates.
+- Add a fictional example scenario, authoring and graph-analysis guides, and expanded unit/CLI tests.
+
 All notable project changes are recorded here.
 
 ## [1.0.0] - 2026-12-24

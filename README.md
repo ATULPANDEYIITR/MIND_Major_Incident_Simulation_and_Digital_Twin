@@ -187,4 +187,4 @@ The app uses the Python standard-library HTTP server and serves only three allow
 
 ## Project status
 
-See [PLAN.md](PLAN.md), [PROGRESS.md](PROGRESS.md), and [CHANGELOG.md](CHANGELOG.md) for delivery scope and current project status.
+See the [repository assessment and development roadmap](docs/assessment-and-roadmap.md), [PLAN.md](PLAN.md), [PROGRESS.md](PROGRESS.md), and [CHANGELOG.md](CHANGELOG.md) for delivery scope and current project status.
