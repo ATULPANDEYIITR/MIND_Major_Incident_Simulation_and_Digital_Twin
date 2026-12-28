@@ -5,7 +5,6 @@ from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 
-from mind.cli import main
 
 
 SCENARIO_TEXT = json.dumps({
@@ -33,6 +32,7 @@ SCENARIO_TEXT = json.dumps({
 
 class CustomScenarioCliTests(unittest.TestCase):
     def test_validate_scenario_command_emits_normalized_document(self):
+        from mind.cli import main
         with tempfile.TemporaryDirectory() as temporary_directory:
             path = Path(temporary_directory) / "scenario.json"
             path.write_text(SCENARIO_TEXT, encoding="utf-8")
@@ -45,6 +45,7 @@ class CustomScenarioCliTests(unittest.TestCase):
         self.assertEqual(response["scenario"]["scenario_id"], "cli_network")
 
     def test_simulate_command_runs_custom_scenario_file(self):
+        from mind.cli import main
         with tempfile.TemporaryDirectory() as temporary_directory:
             path = Path(temporary_directory) / "scenario.json"
             path.write_text(SCENARIO_TEXT, encoding="utf-8")
@@ -63,6 +64,7 @@ class CustomScenarioCliTests(unittest.TestCase):
         self.assertEqual(response["summary"]["horizon_minutes"], 60)
 
     def test_analyze_command_accepts_custom_scenario_file(self):
+        from mind.cli import main
         with tempfile.TemporaryDirectory() as temporary_directory:
             path = Path(temporary_directory) / "scenario.json"
             path.write_text(SCENARIO_TEXT, encoding="utf-8")
