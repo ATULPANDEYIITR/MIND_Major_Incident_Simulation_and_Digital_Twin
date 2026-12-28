@@ -64,7 +64,14 @@ python main.py simulate \
   --horizon 240
 ```
 
-Available scenario IDs are `industrial_fire`, `urban_flooding`, and `utility_outage`.
+Available built-in scenario IDs are `industrial_fire`, `urban_flooding`, and `utility_outage`. You can also validate and run custom versioned JSON scenario files from the CLI; see [Custom scenario files](docs/custom-scenarios.md).
+
+Validate a custom scenario before running it:
+
+```bash
+python main.py validate-scenario examples/scenarios/notional_water_utility_disruption.json
+python main.py simulate --scenario-file examples/scenarios/notional_water_utility_disruption.json --horizon 240
+```
 
 ## Simulation inputs
 

@@ -4,11 +4,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
+from pathlib import Path
 
 from . import __version__
 from .catalog import SCENARIOS, get_scenario
 from .engine import run_simulation
-from .models import SimulationParameters
+from .models import SimulationParameters, scenario_to_dict
+from .scenario_io import load_scenario_file
 from .server import MindHTTPServer, MindRequestHandler
 
 
@@ -32,8 +34,14 @@ def _scenarios(_: argparse.Namespace) -> int:
     return 0
 
 
+def _validate_scenario(args: argparse.Namespace) -> int:
+    scenario = load_scenario_file(args.path)
+    print(json.dumps({"valid": True, "schema_version": 1, "scenario": scenario_to_dict(scenario)}, indent=2))
+    return 0
+
+
 def _simulate(args: argparse.Namespace) -> int:
-    scenario = get_scenario(args.scenario)
+    scenario = load_scenario_file(args.scenario_file) if args.scenario_file else get_scenario(args.scenario)
     parameters = SimulationParameters(
         response_delay_minutes=args.response_delay,
         response_units=args.response_units,
@@ -55,12 +63,17 @@ def build_parser() -> argparse.ArgumentParser:
     scenarios = commands.add_parser("scenarios", help="list the built-in exercise scenarios")
     scenarios.set_defaults(handler=_scenarios)
     simulate = commands.add_parser("simulate", help="run a scenario from the terminal")
-    simulate.add_argument("--scenario", choices=sorted(s.scenario_id for s in SCENARIOS), default="industrial_fire")
+    scenario_source = simulate.add_mutually_exclusive_group()
+    scenario_source.add_argument("--scenario", choices=sorted(s.scenario_id for s in SCENARIOS), default="industrial_fire")
+    scenario_source.add_argument("--scenario-file", type=Path, help="run a validated custom scenario JSON file")
     simulate.add_argument("--response-delay", type=int, default=30, dest="response_delay")
     simulate.add_argument("--response-units", type=int, default=3, dest="response_units")
     simulate.add_argument("--intensity", type=float, default=1.0)
     simulate.add_argument("--horizon", type=int, default=240)
     simulate.set_defaults(handler=_simulate)
+    validate = commands.add_parser("validate-scenario", help="validate and print a custom scenario JSON file")
+    validate.add_argument("path", type=Path, help="path to a version-1 scenario JSON file")
+    validate.set_defaults(handler=_validate_scenario)
     return parser
 
 
