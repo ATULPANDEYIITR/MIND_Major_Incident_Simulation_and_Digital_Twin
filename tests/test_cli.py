@@ -6,7 +6,6 @@ import tempfile
 import unittest
 
 
-
 SCENARIO_TEXT = json.dumps({
     "schema_version": 1,
     "scenario": {
