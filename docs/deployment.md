@@ -11,7 +11,7 @@ Build the included image and publish port 8080 only within a trusted network. Th
 For durable local container history, mount a named volume and set `MIND_DB_PATH`:
 
 ```bash
-docker run --rm -p 8080:8080 \\
+docker run --rm -p 127.0.0.1:8080:8080 \\
   -v mind-data:/data \\
   -e MIND_DB_PATH=/data/mind.sqlite3 \\
   mind-incident-twin:local

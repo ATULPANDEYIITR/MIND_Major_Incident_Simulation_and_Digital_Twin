@@ -200,7 +200,7 @@ Build and run locally:
 
 ```bash
 docker build -t mind-incident-twin:local .
-docker run --rm -p 8080:8080 -v mind-data:/data -e MIND_DB_PATH=/data/mind.sqlite3 mind-incident-twin:local
+docker run --rm -p 127.0.0.1:8080:8080 -v mind-data:/data -e MIND_DB_PATH=/data/mind.sqlite3 mind-incident-twin:local
 ```
 
 Then open [http://127.0.0.1:8080](http://127.0.0.1:8080). The image runs as a non-root user and includes a health check. The named volume stores SQLite data when `MIND_DB_PATH` is set. No live deployment is configured by this repository.
