@@ -3,12 +3,14 @@ import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
 
 from mind.storage import (
     InMemoryRunStore,
     RunStoreError,
     SCHEMA_VERSION,
     SQLiteRunStore,
+    create_run_store,
 )
 
 
@@ -111,6 +113,20 @@ class SQLiteRunStoreTests(unittest.TestCase):
                 list(executor.map(save, range(16)))
             self.assertEqual(store.count(), 16)
             self.assertIsNotNone(store.get("run-15"))
+
+
+class RunStoreFactoryTests(unittest.TestCase):
+    def test_factory_defaults_to_memory_when_database_path_is_empty(self):
+        with patch.dict("os.environ", {"MIND_DB_PATH": ""}):
+            self.assertIsInstance(create_run_store(), InMemoryRunStore)
+
+    def test_factory_uses_configured_sqlite_path(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            database = Path(temporary_directory) / "runs.sqlite3"
+            with patch.dict("os.environ", {"MIND_DB_PATH": str(database)}):
+                store = create_run_store()
+            self.assertIsInstance(store, SQLiteRunStore)
+            self.assertEqual(store.database_path, database)
 
 
 if __name__ == "__main__":

@@ -54,6 +54,13 @@ class PersistentRunHistoryIntegrationTests(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                     saved = json.loads(response.read())
                 self.assertEqual(saved["result"], expected_result)
+
+                with urlopen(
+                    f"http://127.0.0.1:{second_server.server_address[1]}/api/simulations/{run_id}/export?format=csv",
+                    timeout=3,
+                ) as response:
+                    self.assertEqual(response.status, 200)
+                    self.assertIn(b"record_type,run_id", response.read()[:128])
             finally:
                 second_server.shutdown()
                 second_server.server_close()
