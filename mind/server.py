@@ -5,7 +5,6 @@ import csv
 import hashlib
 import io
 import json
-import threading
 import uuid
 from datetime import UTC, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
