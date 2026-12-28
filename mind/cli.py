@@ -9,6 +9,7 @@ from pathlib import Path
 from . import __version__
 from .catalog import SCENARIOS, get_scenario
 from .engine import run_simulation
+from .graph_analysis import analyze_dependency_graph
 from .models import SimulationParameters, scenario_to_dict
 from .scenario_io import load_scenario_file
 from .server import MindHTTPServer, MindRequestHandler
@@ -31,6 +32,12 @@ def _scenarios(_: argparse.Namespace) -> int:
     for scenario in SCENARIOS:
         print(f"{scenario.scenario_id:18} {scenario.name} ({len(scenario.assets)} assets)")
         print(f"  {scenario.description}")
+    return 0
+
+
+def _analyze(args: argparse.Namespace) -> int:
+    scenario = load_scenario_file(args.scenario_file) if args.scenario_file else get_scenario(args.scenario)
+    print(json.dumps(analyze_dependency_graph(scenario), indent=2))
     return 0
 
 
@@ -74,6 +81,11 @@ def build_parser() -> argparse.ArgumentParser:
     validate = commands.add_parser("validate-scenario", help="validate and print a custom scenario JSON file")
     validate.add_argument("path", type=Path, help="path to a version-1 scenario JSON file")
     validate.set_defaults(handler=_validate_scenario)
+    analyze = commands.add_parser("analyze", help="analyze asset dependency graph structure")
+    analysis_source = analyze.add_mutually_exclusive_group()
+    analysis_source.add_argument("--scenario", choices=sorted(s.scenario_id for s in SCENARIOS), default="industrial_fire")
+    analysis_source.add_argument("--scenario-file", type=Path, help="analyze a validated custom scenario JSON file")
+    analyze.set_defaults(handler=_analyze)
     return parser
 
 

@@ -78,6 +78,10 @@ class ScenarioDocumentTests(unittest.TestCase):
         with self.assertRaisesRegex(ScenarioDocumentError, "schema_version"):
             parse_scenario_document(json.dumps(document))
 
+        document["schema_version"] = 1.0
+        with self.assertRaisesRegex(ScenarioDocumentError, "schema_version"):
+            parse_scenario_document(json.dumps(document))
+
         document = json.loads(json.dumps(VALID_DOCUMENT))
         document["scenario"]["assets"][0]["criticality"] = True
         with self.assertRaisesRegex(ScenarioDocumentError, "criticality"):

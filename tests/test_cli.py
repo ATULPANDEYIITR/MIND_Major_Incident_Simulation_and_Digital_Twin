@@ -62,6 +62,18 @@ class CustomScenarioCliTests(unittest.TestCase):
         self.assertEqual(response["scenario_id"], "cli_network")
         self.assertEqual(response["summary"]["horizon_minutes"], 60)
 
+    def test_analyze_command_accepts_custom_scenario_file(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            path = Path(temporary_directory) / "scenario.json"
+            path.write_text(SCENARIO_TEXT, encoding="utf-8")
+            output = StringIO()
+            with redirect_stdout(output):
+                exit_code = main(["analyze", "--scenario-file", str(path)])
+        self.assertEqual(exit_code, 0)
+        response = json.loads(output.getvalue())
+        self.assertEqual(response["scenario_id"], "cli_network")
+        self.assertEqual(response["summary"]["node_count"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

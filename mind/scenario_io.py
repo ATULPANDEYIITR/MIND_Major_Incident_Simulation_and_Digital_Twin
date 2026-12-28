@@ -93,7 +93,7 @@ def parse_scenario_document(document: str) -> Scenario:
     root = _require_object(payload, "document")
     _check_fields(root, {"schema_version", "scenario"}, {"schema_version", "scenario"}, "document")
     version = root["schema_version"]
-    if isinstance(version, bool) or version != SCENARIO_SCHEMA_VERSION:
+    if isinstance(version, bool) or not isinstance(version, int) or version != SCENARIO_SCHEMA_VERSION:
         raise ScenarioDocumentError(
             f"schema_version must be {SCENARIO_SCHEMA_VERSION}"
         )
