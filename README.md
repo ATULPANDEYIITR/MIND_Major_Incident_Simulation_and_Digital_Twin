@@ -10,7 +10,7 @@ MIND is a local-first, interactive exercise environment for exploring how a majo
 - **Scenario library:** generic industrial fire, urban flood disruption, and regional utility outage exercises. Each contains a small directed asset-dependency graph.
 - **Deterministic simulation engine:** 15-minute steps, bounded parameters, response-delay and response-capacity assumptions, dependency propagation, weighted impact scoring, and a transparent low-impact recovery signal.
 - **HTTP API:** health, scenario catalogue, simulation creation, and in-memory run retrieval endpoints.
-- **Command line:** list scenarios or run a simulation without starting the web server.
+- **Command line:** list built-in scenarios, validate/run custom JSON scenarios, and inspect asset dependency topology without starting the web server.
 - **C++17 reference target:** independently buildable weighted-risk calculation and CTest smoke test.
 - **Delivery baseline:** Python tests, GitHub Actions CI, Dockerfile, security defaults, and architecture/model notes.
 
@@ -64,7 +64,15 @@ python main.py simulate \
   --horizon 240
 ```
 
-Available scenario IDs are `industrial_fire`, `urban_flooding`, and `utility_outage`.
+Available built-in scenario IDs are `industrial_fire`, `urban_flooding`, and `utility_outage`. You can also validate and run custom versioned JSON scenario files from the CLI; see [Custom scenario files](docs/custom-scenarios.md).
+
+Validate a custom scenario before running it:
+
+```bash
+python main.py validate-scenario examples/scenarios/notional_water_utility_disruption.json
+python main.py simulate --scenario-file examples/scenarios/notional_water_utility_disruption.json --horizon 240
+python main.py analyze --scenario-file examples/scenarios/notional_water_utility_disruption.json
+```
 
 ## Simulation inputs
 
@@ -158,6 +166,8 @@ Then open [http://127.0.0.1:8080](http://127.0.0.1:8080). The image runs as a no
 
 - [Architecture overview](docs/architecture.md)
 - [Simulation model and assumptions](docs/model.md)
+- [Custom scenario files](docs/custom-scenarios.md)
+- [Dependency graph analysis](docs/graph-analysis.md)
 - [Security and safe operation](docs/security.md)
 - [Deployment guide](docs/deployment.md)
 
@@ -177,4 +187,4 @@ The app uses the Python standard-library HTTP server and serves only three allow
 
 ## Project status
 
-See [PLAN.md](PLAN.md), [PROGRESS.md](PROGRESS.md), and [CHANGELOG.md](CHANGELOG.md) for delivery scope and current project status.
+See the [repository assessment and development roadmap](docs/assessment-and-roadmap.md), [PLAN.md](PLAN.md), [PROGRESS.md](PROGRESS.md), and [CHANGELOG.md](CHANGELOG.md) for delivery scope and current project status.

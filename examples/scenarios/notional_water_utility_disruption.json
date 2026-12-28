@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "scenario": {
+    "scenario_id": "notional_water_utility_disruption",
+    "name": "Notional water utility disruption",
+    "incident_type": "Infrastructure / service disruption",
+    "description": "A fictional exercise exploring dependencies between electricity, pumping, treatment, distribution, and community services.",
+    "base_intensity": 0.64,
+    "exposed_population": 24000,
+    "assets": [
+      {
+        "asset_id": "electricity",
+        "name": "Regional electricity supply",
+        "category": "Utilities",
+        "criticality": 0.98,
+        "exposure": 0.84,
+        "vulnerability": 0.76,
+        "depends_on": []
+      },
+      {
+        "asset_id": "pumping",
+        "name": "Water pumping network",
+        "category": "Utilities",
+        "criticality": 0.96,
+        "exposure": 0.82,
+        "vulnerability": 0.72,
+        "depends_on": ["electricity"]
+      },
+      {
+        "asset_id": "treatment",
+        "name": "Water treatment service",
+        "category": "Utilities",
+        "criticality": 0.94,
+        "exposure": 0.74,
+        "vulnerability": 0.68,
+        "depends_on": ["electricity", "pumping"]
+      },
+      {
+        "asset_id": "distribution",
+        "name": "Water distribution service",
+        "category": "Public services",
+        "criticality": 0.92,
+        "exposure": 0.78,
+        "vulnerability": 0.66,
+        "depends_on": ["treatment"]
+      },
+      {
+        "asset_id": "community",
+        "name": "Community service continuity",
+        "category": "Public services",
+        "criticality": 0.90,
+        "exposure": 0.60,
+        "vulnerability": 0.62,
+        "depends_on": ["distribution"]
+      }
+    ]
+  }
+}

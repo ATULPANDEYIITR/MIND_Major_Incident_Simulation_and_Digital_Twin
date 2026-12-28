@@ -39,6 +39,11 @@ jobs:
         run: |
           python main.py --version
           python main.py scenarios
+          python main.py validate-scenario examples/scenarios/notional_water_utility_disruption.json
+          python main.py simulate --scenario-file examples/scenarios/notional_water_utility_disruption.json --horizon 60 > /tmp/mind-custom-scenario.json
+          python -c "import json; data=json.load(open('/tmp/mind-custom-scenario.json', encoding='utf-8')); assert data['scenario_id'] == 'notional_water_utility_disruption'"
+          python main.py analyze --scenario-file examples/scenarios/notional_water_utility_disruption.json > /tmp/mind-graph-analysis.json
+          python -c "import json; data=json.load(open('/tmp/mind-graph-analysis.json', encoding='utf-8')); assert data['summary']['node_count'] == 5"
           python main.py simulate --scenario industrial_fire --horizon 60 > /tmp/mind-simulation.json
           python -c "import json; data=json.load(open('/tmp/mind-simulation.json', encoding='utf-8')); assert data['summary']['asset_count'] > 0"
 
