@@ -23,10 +23,12 @@ def _validate_max_runs(max_runs: int) -> None:
 
 
 def _validate_record(run_id: str, result: dict) -> None:
-    if not isinstance(run_id, str) or not run_id or len(run_id) > 128:
-        raise ValueError("run_id must be a non-empty string of at most 128 characters")
+    if not isinstance(run_id, str):
+        raise TypeError("run_id must be a string")
+    if not run_id or len(run_id) > 128:
+        raise ValueError("run_id must be non-empty and at most 128 characters")
     if not isinstance(result, dict):
-        raise ValueError("run result must be a JSON object")
+        raise TypeError("run result must be a JSON object")
 
 
 class InMemoryRunStore:

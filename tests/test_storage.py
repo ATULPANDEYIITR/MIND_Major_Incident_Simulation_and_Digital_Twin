@@ -13,7 +13,6 @@ from mind.storage import (
     create_run_store,
 )
 
-
 def build_result(run_id):
     return {
         "scenario_id": "industrial_fire",
@@ -43,6 +42,10 @@ class InMemoryRunStoreTests(unittest.TestCase):
             InMemoryRunStore(max_runs=0)
         with self.assertRaises(ValueError):
             InMemoryRunStore().save("", {})
+        with self.assertRaises(TypeError):
+            InMemoryRunStore().save(123, {})
+        with self.assertRaises(TypeError):
+            InMemoryRunStore().save("run-invalid", [])
 
 
 class SQLiteRunStoreTests(unittest.TestCase):
