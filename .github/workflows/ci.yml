@@ -33,6 +33,8 @@ jobs:
         run: ruff check mind tests main.py
       - name: Compile Python sources
         run: python -m compileall -q mind main.py tests
+      - name: Validate dashboard JavaScript
+        run: node --check mind/static/app.js
       - name: Run unit and HTTP integration tests
         run: python -m unittest discover -s tests -v
       - name: Validate CLI entry points

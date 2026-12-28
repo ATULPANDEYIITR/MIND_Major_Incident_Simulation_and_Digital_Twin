@@ -15,7 +15,11 @@ from .server import MindHTTPServer, MindRequestHandler
 def _serve(args: argparse.Namespace) -> int:
     server = MindHTTPServer((args.host, args.port), MindRequestHandler)
     print(f"MIND {__version__} listening at http://{args.host}:{server.server_address[1]}")
-    print("Press Ctrl+C to stop. Run results are stored in memory only.")
+    print("Press Ctrl+C to stop.")
+    if os.environ.get("MIND_DB_PATH", "").strip():
+        print("Run history persists in the configured local SQLite database (100-run retention).")
+    else:
+        print("Run history is stored in bounded process memory and clears when the server stops.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
