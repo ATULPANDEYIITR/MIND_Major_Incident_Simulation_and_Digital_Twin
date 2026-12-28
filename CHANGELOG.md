@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Add optional SQLite run-history persistence with schema versioning, bounded retention, and restart-safe retrieval.
+- Add storage adapters for bounded process-local memory and local SQLite databases.
+- Add storage unit, concurrency, schema-version, and HTTP restart-persistence integration tests.
 - Add reproducible run metadata with UTC creation timestamps and SHA-256 input fingerprints.
 - Add bounded 2–5 variant response-plan comparison API and dashboard comparison table.
 - Add downloadable CSV audit export covering run metadata, summary, time-series checkpoints, and asset outcomes.

@@ -78,3 +78,18 @@
 ### Verification status
 - GitHub Actions validation is pending publication of this branch.
 - The comparison feature remains an illustrative training and sensitivity-analysis capability. It is not a response recommendation or a live incident-management integration.
+
+
+## Session: 2026-12-28 — Optional SQLite run-history persistence
+
+### Implemented on `feat/sqlite-persistent-run-store` (stacked on PR #1)
+- Added bounded in-memory and SQLite run-store adapters with a shared save/get contract.
+- Added SQLite schema versioning with `PRAGMA user_version`, WAL mode, parameterized SQL, a five-second busy timeout, JSON validation, and retention of the newest 100 runs.
+- Integrated the store with simulation creation, run retrieval, and CSV export while retaining a compatibility path for the existing in-memory HTTP test harness.
+- Added `MIND_DB_PATH` opt-in configuration; leaving it empty preserves the current in-memory behavior.
+- Added a writable non-root-owned Docker data volume and documented a named-volume invocation.
+- Added storage unit tests, concurrent-write coverage, future-schema rejection, and an HTTP integration test that retrieves a run after the server is recreated.
+
+### Verification status
+- Changes are pushed to a separate stacked development branch. Hosted CI must pass before this milestone is marked verified.
+- Persistence is single-host local SQLite only. No encryption-at-rest, multi-user authorization, distributed database, or multi-host coordination is claimed.
