@@ -13,6 +13,8 @@
 - Run exports are generated in memory from a run ID created by the application; no user-supplied filename or filesystem path is accepted.
 - Comparison requests use the same strict parameter validation, have a five-variant ceiling, and are bounded by the shared request-body limit.
 - Run fingerprints are SHA-256 identifiers for reproducibility, not signatures or proof that a model is accurate.
+- SQLite persistence is opt-in through `MIND_DB_PATH`; the database and its backups must be protected by the operating system and deployment owner.
+- Stored run records may disclose exercise assumptions, scenario structure, timestamps, and modeled outputs. Do not store confidential operational details or personal data.
 
 ## Remote deployment
 
@@ -20,7 +22,7 @@ Loopback binding is a safe local default, not a complete remote-access security 
 
 ## Data handling
 
-Simulation runs are held in memory and disappear when the process exits. CSV exports contain scenario identifiers, model parameters, generated outcomes, timestamps, and run fingerprints. The application does not collect personal data. Do not enter names, personal records, exact sensitive infrastructure layouts, or confidential operational details into an exercise scenario.
+Simulation runs are held in memory by default and disappear when the process exits. When `MIND_DB_PATH` is configured, the latest 100 runs are stored in a local SQLite database and survive restarts. CSV exports contain scenario identifiers, model parameters, generated outcomes, timestamps, and run fingerprints. The application does not collect personal data. Do not enter names, personal records, exact sensitive infrastructure layouts, or confidential operational details into an exercise scenario.
 
 ## Safe-use boundary
 
