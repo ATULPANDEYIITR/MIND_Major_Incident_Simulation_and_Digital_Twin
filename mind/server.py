@@ -16,6 +16,7 @@ from . import __version__
 from .catalog import SCENARIOS, get_scenario
 from .engine import ENGINE_VERSION, run_simulation
 from .models import SimulationParameters, scenario_to_dict
+from .storage import RunStoreError, create_run_store
 
 MAX_BODY_BYTES = 16 * 1024
 MAX_RUN_HISTORY = 100
@@ -58,10 +59,9 @@ class MindHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
-    def __init__(self, server_address, RequestHandlerClass):
+    def __init__(self, server_address, RequestHandlerClass, run_store=None):
         super().__init__(server_address, RequestHandlerClass)
-        self.runs: dict[str, dict] = {}
-        self.runs_lock = threading.Lock()
+        self.run_store = run_store if run_store is not None else create_run_store(max_runs=MAX_RUN_HISTORY)
 
 
 class MindRequestHandler(BaseHTTPRequestHandler):
@@ -103,6 +103,32 @@ class MindRequestHandler(BaseHTTPRequestHandler):
 
     def _error(self, status: int, code: str, message: str) -> None:
         self._send_json(status, {"error": {"code": code, "message": message}})
+
+    def _load_run(self, run_id: str) -> tuple[dict | None, bool]:
+        store = getattr(self.server, "run_store", None)
+        if store is not None:
+            try:
+                return store.get(run_id), False
+            except RunStoreError:
+                self._error(503, "run_store_unavailable", "Run history is temporarily unavailable")
+                return None, True
+        with self.server.runs_lock:
+            return self.server.runs.get(run_id), False
+
+    def _save_run(self, run_id: str, result: dict) -> bool:
+        store = getattr(self.server, "run_store", None)
+        if store is not None:
+            try:
+                store.save(run_id, result)
+                return True
+            except RunStoreError:
+                self._error(503, "run_store_unavailable", "Run history could not be saved")
+                return False
+        with self.server.runs_lock:
+            if len(self.server.runs) >= MAX_RUN_HISTORY:
+                del self.server.runs[next(iter(self.server.runs))]
+            self.server.runs[run_id] = result
+        return True
 
     def _read_json_payload(self) -> dict | None:
         media_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
@@ -194,10 +220,8 @@ class MindRequestHandler(BaseHTTPRequestHandler):
             "engine_version": ENGINE_VERSION,
             "deterministic": True,
         }
-        with self.server.runs_lock:
-            if len(self.server.runs) >= MAX_RUN_HISTORY:
-                del self.server.runs[next(iter(self.server.runs))]
-            self.server.runs[run_id] = result
+        if not self._save_run(run_id, result):
+            return
         self._send_json(201, {"run_id": run_id, "result": result})
 
     def _compare_simulations(self, payload: dict) -> None:
@@ -412,8 +436,9 @@ class MindRequestHandler(BaseHTTPRequestHandler):
                 if export_format != ["csv"]:
                     self._error(400, "unsupported_export_format", "Only format=csv is supported")
                     return
-                with self.server.runs_lock:
-                    result = self.server.runs.get(run_id)
+                result, store_failed = self._load_run(run_id)
+                if store_failed:
+                    return
                 if result is None:
                     self._error(404, "not_found", "Simulation run not found")
                     return
@@ -426,8 +451,9 @@ class MindRequestHandler(BaseHTTPRequestHandler):
             if not run_id:
                 self._error(404, "not_found", "Simulation run not found")
                 return
-            with self.server.runs_lock:
-                result = self.server.runs.get(run_id)
+            result, store_failed = self._load_run(run_id)
+            if store_failed:
+                return
             if result is None:
                 self._error(404, "not_found", "Simulation run not found")
                 return
